@@ -2,7 +2,7 @@ name: ULTRA Local Build and Runner
 
 on:
   push:
-    branches: [main]
+    branches: [main, zenith-engine-alignment]
   pull_request:
     branches: [main]
   workflow_dispatch:
