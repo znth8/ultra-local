@@ -9,7 +9,7 @@ ULTRA Local already has its own Node.js CLI, local media pipeline, FFmpeg/FFprob
 - Media inputs are local filesystem paths; network URLs are not accepted.
 
 ## Common engine shape
-Each repository owns its own execution context and domain adapter. Zenith owns ecosystem orchestration and the private master map; this public repository contains no ecosystem map, private repository inventory, or internal routing data.
+This public document describes only this repository's local execution boundary. It does not publish private architecture maps, internal routing details, private repository inventories, or credentials.
 
 ## Validation
 Run `npm test`, `npm run check`, and `npm run build:public`. Real device/FFmpeg render acceptance remains a separate local test.
