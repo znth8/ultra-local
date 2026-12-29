@@ -18,4 +18,4 @@ Do not publish credentials, private media, or exploit details in public issues. 
 
 ## Release status
 
-The public CLI is under initial validation. No production security SLA is claimed.
+The public CLI and localhost-only Studio pass the current automated syntax and test suite (74 tests in run #7). Real-device media rendering and Windows launcher acceptance remain pending. No production security SLA is claimed.
