@@ -9,7 +9,8 @@
   "scripts": {
     "test": "node --test",
     "check": "node scripts/check.js",
-    "ultra": "node bin/ultra.js"
+    "ultra": "node bin/ultra.js",
+    "start": "node src/server.js"
   },
   "bin": {
     "ultra-local": "./bin/ultra.js"
