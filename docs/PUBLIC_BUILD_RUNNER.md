@@ -40,6 +40,12 @@ Outputs:
 
 KIT's separate scheduled/manual workflow archives the public source commit into private `znthapex/kit`. It does not execute ULTRA source. It records the exact source SHA and archive checksum. Automatic transfer of generated CI build artifacts is not yet enabled because KIT's read-only artifact retrieval path has not been provisioned and verified.
 
-## Status
+## Verified status
 
-Implementation is present. Hosted workflow execution and package verification on this new commit remain NOT TESTED until the first run completes. Real PC/FFmpeg render acceptance remains separate.
+- Workflow run [#20](https://github.com/znth8/ultra-local/actions/runs/52507206366): SUCCESS.
+- Tested source commit: `784ae4b09501d66969fbe5c96176c815ade1520b`.
+- Syntax/policy checks, CLI smoke checks, 77 automated tests, public package build, SHA-256 verification and artifact upload: PASS.
+- Artifact ID: `18138931098`; artifact digest: `sha256:ed0d104630d5523cbacf7608c783f3d9ff8726f5e6b1298511a294122cadd928`; retained until 2027-01-28 11:06:34 UTC.
+- This verifies the public build pipeline on that exact commit. It does not verify a physical media render on an Owner device or automatic artifact-byte backup into KIT.
+
+Real PC/FFmpeg render acceptance remains separate.
