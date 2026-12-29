@@ -21,11 +21,18 @@ Semantic video understanding and generative video creation are not provided by t
 - FFmpeg and FFprobe installed and available on `PATH` for media probing, analysis and rendering.
 - No third-party npm runtime dependencies.
 
+## Local PC Studio (Windows)
+
+Install Node.js 22+ and FFmpeg/FFprobe, then run `start-ultra.cmd`. The Studio binds only to `127.0.0.1:8787` and stores imported assets and rendered outputs under the local `~/.ultra` workspace by default. It does not expose a LAN service or use external providers.
+
+For manual startup on any platform, run `npm start` and open `http://127.0.0.1:8787/`.
+
 ## Quick start
 
 ```bash
 npm test
 npm run check
+npm start
 npm run ultra -- capabilities
 npm run ultra -- doctor
 npm run ultra -- validate-project examples/video-project.example.json
