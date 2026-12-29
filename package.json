@@ -1,0 +1,17 @@
+{
+  "name": "ultra-local",
+  "version": "0.1.0",
+  "description": "Standalone offline-first local video inspection, editing and rendering CLI",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check.js",
+    "ultra": "node bin/ultra.js"
+  },
+  "bin": {
+    "ultra-local": "./bin/ultra.js"
+  }
+}
