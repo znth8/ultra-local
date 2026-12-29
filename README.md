@@ -1,42 +1,58 @@
-# ULTRA Local — Public Edition
+# ULTRA Local
 
-Offline-first video inspection, timeline validation, editing and local rendering.
+**Standalone, offline-first video inspection, editing and local rendering.**
 
-This repository is the public distribution boundary for ULTRA. It is intentionally separate from private source repositories and internal ecosystem services.
+ULTRA Local is a public, repository-isolated edition. Its current runtime is a local Node.js CLI using FFmpeg/FFprobe. It does not connect to private repositories, remote job queues, private storage, external AI routes, or shared compute.
 
-## Public release status
+## Features
 
-**Scaffold only — not yet a runnable release.** This repository currently has no application package manifest or executable source tree. The feature list below describes the intended public scope, not verified functionality in this checkout.
-
-## Intended public scope
-
-- Inspect media metadata with FFprobe.
-- Detect scene changes and run technical media checks.
+- Inspect local media metadata with FFprobe.
+- Detect scene changes and perform technical media checks.
 - Validate non-destructive video projects and timeline integrity.
 - Build deterministic FFmpeg render plans and render locally.
 - Verify output quality and compute SHA-256 evidence.
 - Run supported local workflows without an AI provider or network connection.
 
-## Requirements (planned)
+Semantic video understanding and generative video creation are not provided by these deterministic media tools.
+
+## Requirements
 
 - Node.js 22 or newer.
-- FFmpeg and FFprobe installed locally.
-- No third-party npm dependencies are intended for the core runtime.
+- FFmpeg and FFprobe installed and available on `PATH` for media probing, analysis and rendering.
+- No third-party npm runtime dependencies.
+
+## Quick start
+
+```bash
+npm test
+npm run check
+npm run ultra -- capabilities
+npm run ultra -- doctor
+npm run ultra -- validate-project examples/video-project.example.json
+```
+
+Render a project by mapping each asset ID to an absolute local file path:
+
+```bash
+npm run ultra -- render examples/video-project.example.json --asset clip=/absolute/path/to/video.mp4 --output /absolute/path/to/output.mp4
+```
+
+Use `--overwrite` only when replacing an existing output file is intentional. Run `npm run ultra -- help` for all commands and options.
 
 ## Privacy and security boundary
 
-- No API keys, access tokens, credentials, private keys, OAuth client material, or `.env` files.
-- No private user/customer media, logs, workspaces, model weights, datasets, or personal information.
+- No API keys, access tokens, credentials, private keys, OAuth client material, or environment files are included.
+- No private user/customer media, logs, workspaces, model weights, datasets, or personal information are included.
 - No private repository secrets, internal-only endpoints, cross-repository credentials, remote job queues, or shared compute.
-- No telemetry, cloud execution, paid services, or external AI providers enabled by default.
-- Local editing/rendering must remain independently usable without an AI provider.
-- Optional future integrations must be opt-in, documented, and independently reviewed.
+- No telemetry, cloud execution, paid services, or external AI providers are enabled.
+- Media inputs must be local filesystem paths; URLs are not accepted as media assets.
+- FFmpeg is invoked with argument arrays rather than a shell command string.
 
-See [PUBLIC_RELEASE_POLICY.md](PUBLIC_RELEASE_POLICY.md) and [SECURITY.md](SECURITY.md).
+See [PUBLIC_RELEASE_POLICY.md](PUBLIC_RELEASE_POLICY.md), [SECURITY.md](SECURITY.md), and [docs/LOCAL_DEVELOPMENT.md](docs/LOCAL_DEVELOPMENT.md).
 
-## Development
+## Release status
 
-The public application source, tests, dependency manifest, license, and reproducible setup guide will be added only after source-level public-safety review and validation. Do not treat this scaffold as a production-ready binary or service.
+The local CLI source, tests, and synthetic examples have been copied into this public repository. Automated CI has been configured, but its first run and real-media acceptance have not yet been verified. This is not a claim of a production release.
 
 ## License
 
