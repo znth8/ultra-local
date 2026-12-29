@@ -38,4 +38,4 @@ KIT privately snapshots this public repository's source using a separate read-on
 6. Publish only reviewed files, keeping this repository separate from private source.
 
 ## Current state
-The selected local CLI and localhost-only Studio modules, tests, and synthetic examples are public. Historical CI runs #7 and #8 passed 74 tests on earlier commits. The new build engine is implemented but awaits its first hosted run. Real-media acceptance on an Owner device remains pending.
+The selected local CLI and localhost-only Studio modules, tests, and synthetic examples are public. Build/runner workflow run #20 passed on commit `784ae4b09501d66969fbe5c96176c815ade1520b`: syntax/policy checks, CLI smoke checks, 77 tests, package build, SHA-256 verification and artifact upload. Generated artifacts are retained by GitHub Actions for 30 days; transfer of artifact bytes into private KIT remains pending. Real-media acceptance on an Owner device remains pending.
