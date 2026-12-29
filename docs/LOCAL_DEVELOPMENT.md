@@ -2,6 +2,8 @@
 
 ## Runtime
 
+The optional browser Studio is served only on loopback (`127.0.0.1`) and uses a local disk workspace. On Windows, `start-ultra.cmd` starts the server and opens the browser. On other platforms, run `npm start` and open `http://127.0.0.1:8787/`.
+
 - Node.js 22+
 - FFmpeg and FFprobe on PATH for media operations
 
