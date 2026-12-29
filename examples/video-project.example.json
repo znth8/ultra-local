@@ -2,9 +2,9 @@
   "schema_version": "ultra.video-project.v1",
   "project_id": "sample-video-edit",
   "assets": [
-    { "asset_id": "source-a", "asset_ref": "vault://project/source-a" },
-    { "asset_id": "source-b", "asset_ref": "vault://project/source-b" },
-    { "asset_id": "music-bed", "asset_ref": "vault://project/music-bed" }
+    { "asset_id": "source-a", "asset_ref": "local://example/source-a" },
+    { "asset_id": "source-b", "asset_ref": "local://example/source-b" },
+    { "asset_id": "music-bed", "asset_ref": "local://example/music-bed" }
   ],
   "timeline": {
     "tracks": [
