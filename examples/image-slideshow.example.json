@@ -1,0 +1,61 @@
+{
+  "schema_version": "ultra.video-project.v1",
+  "project_id": "offline-image-slideshow",
+  "assets": [
+    { "asset_id": "still-a", "asset_ref": "local://image/still-a" },
+    { "asset_id": "still-b", "asset_ref": "local://image/still-b" },
+    { "asset_id": "music", "asset_ref": "local://audio/music" }
+  ],
+  "timeline": {
+    "tracks": [
+      {
+        "track_id": "main-picture",
+        "type": "video",
+        "items": [
+          {
+            "asset_id": "still-a",
+            "media_type": "image",
+            "start_seconds": 0,
+            "end_seconds": 5,
+            "timeline_start_seconds": 0,
+            "fit": "cover",
+            "motion": "slow_zoom_in"
+          },
+          {
+            "asset_id": "still-b",
+            "media_type": "image",
+            "start_seconds": 0,
+            "end_seconds": 5,
+            "timeline_start_seconds": 5,
+            "fit": "contain",
+            "motion": "none"
+          }
+        ]
+      },
+      {
+        "track_id": "music-bed",
+        "type": "audio",
+        "items": [
+          {
+            "asset_id": "music",
+            "start_seconds": 0,
+            "end_seconds": 10,
+            "timeline_start_seconds": 0,
+            "gain": 0.6
+          }
+        ]
+      }
+    ]
+  },
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16",
+    "container": "mp4"
+  },
+  "provenance": {
+    "created_by": "ultra-offline",
+    "source_project_ref": "local://offline-image-slideshow"
+  }
+}
