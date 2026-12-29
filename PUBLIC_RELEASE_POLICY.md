@@ -3,7 +3,7 @@
 This repository is a standalone public distribution boundary. Only the local deterministic media-processing subset is included.
 
 ## Included
-- Local Node.js CLI and offline media-processing modules.
+- Local Node.js CLI, offline media-processing modules, and loopback-only browser Studio.
 - Tests and examples using synthetic, non-sensitive data.
 - Public setup, usage, and security documentation.
 - Read-only GitHub Actions CI for tests and syntax checks.
