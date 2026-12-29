@@ -1,0 +1,25 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { assertPublicContent, isPublicBuildPath } from "../scripts/build-public.mjs";
+
+test("public build allowlist accepts only intended public paths", () => {
+  assert.equal(isPublicBuildPath("src/server.js"), true);
+  assert.equal(isPublicBuildPath(".github/workflows/ci.yml"), true);
+  assert.equal(isPublicBuildPath("docs/LOCAL_DEVELOPMENT.md"), true);
+  assert.equal(isPublicBuildPath(".env"), false);
+  assert.equal(isPublicBuildPath(".env.production"), false);
+  assert.equal(isPublicBuildPath("src/private-r2-store.js"), false);
+  assert.equal(isPublicBuildPath("secrets/token.txt"), false);
+  assert.equal(isPublicBuildPath("../outside.txt"), false);
+  assert.equal(isPublicBuildPath("media/sample.mp4"), false);
+});
+
+test("public content scanner rejects high-confidence credential material", () => {
+  assert.equal(assertPublicContent("README.md", "# public docs"), true);
+  assert.throws(() => assertPublicContent("docs/key.md", "-----BEGIN PRIVATE KEY-----"), /PUBLIC_BUILD_SECRET_PATTERN/);
+  assert.throws(() => assertPublicContent("docs/token.md", "ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890"), /PUBLIC_BUILD_SECRET_PATTERN/);
+});
+
+test("public build rejects unapproved path even when text is harmless", () => {
+  assert.throws(() => assertPublicContent(".env.example", "SAFE=placeholder"), /PUBLIC_BUILD_PATH_REJECTED/);
+});

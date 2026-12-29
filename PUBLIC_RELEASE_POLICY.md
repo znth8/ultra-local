@@ -1,12 +1,13 @@
 # Public Edition Boundary
 
-This repository is a standalone public distribution boundary. Only the local deterministic media-processing subset is included.
+This repository is a standalone public distribution boundary. Only the local deterministic media-processing subset and its repository-local public build engine are included.
 
 ## Included
 - Local Node.js CLI, offline media-processing modules, and loopback-only browser Studio.
 - Tests and examples using synthetic, non-sensitive data.
-- Public setup, usage, and security documentation.
-- Read-only GitHub Actions CI for tests and syntax checks.
+- Public setup, usage, build and security documentation.
+- A repository-local GitHub Actions build/test runner with read-only source permissions and no secrets.
+- A public-only package builder that rejects unapproved paths and high-confidence credential patterns.
 
 ## Explicitly excluded
 - API keys, tokens, credentials, private keys, OAuth client material, and environment files.
@@ -17,6 +18,17 @@ This repository is a standalone public distribution boundary. Only the local det
 - Provider integrations, cloud runners, billing configuration, and telemetry.
 - Source or assets with unclear ownership or redistribution rights.
 
+## Build and compute controls
+1. Workflows build only the checked-out `znth8/ultra-local` public source.
+2. Workflow permissions are read-only; no repository secrets are exposed to pull-request code.
+3. Hosted runners are ephemeral and are not offered as shared compute.
+4. The builder uses a public-path allowlist, credential-pattern checks, SHA-256 file records and a source-commit identity.
+5. Build outputs are retained as GitHub Actions artifacts for 30 days. They are not automatically published as releases.
+6. The workflow never accesses or checks out a private repository.
+
+## Backup boundary
+KIT privately snapshots this public repository's source using a separate read-only source retrieval flow. No secret values are copied into KIT or any repository. Generated Actions artifacts are not yet automatically transferred into KIT; this requires a separately verified least-privilege artifact-read integration.
+
 ## Review gates
 1. Review the complete source tree and workflows before copying.
 2. Scan for secrets, private endpoints, internal identifiers, and personal data.
@@ -26,4 +38,4 @@ This repository is a standalone public distribution boundary. Only the local det
 6. Publish only reviewed files, keeping this repository separate from private source.
 
 ## Current state
-The selected local CLI and localhost-only Studio modules, tests, and synthetic examples have been published. GitHub Actions run #7 passed syntax validation and all 74 tests; run #8 passed after the Windows launcher was added. Real-media acceptance on an Owner device remains pending.
+The selected local CLI and localhost-only Studio modules, tests, and synthetic examples are public. Historical CI runs #7 and #8 passed 74 tests on earlier commits. The new build engine is implemented but awaits its first hosted run. Real-media acceptance on an Owner device remains pending.

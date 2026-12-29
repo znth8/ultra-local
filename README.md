@@ -15,6 +15,14 @@ ULTRA Local is a public, repository-isolated edition. Its current runtime is a l
 
 Semantic video understanding and generative video creation are not provided by these deterministic media tools.
 
+## Build engine and repository-local runner
+
+Every push to `main`, pull request, or manual workflow dispatch runs this repository's own public-only build pipeline on an ephemeral GitHub-hosted runner. It checks Node.js, FFmpeg/FFprobe, syntax, CLI smoke commands and tests, then creates a source package with a SHA-256 manifest.
+
+The build engine is scoped to `znth8/ultra-local` only. It does not accept remote jobs, dispatch work for other repositories, use self-hosted/shared workers, access private source, or require secrets. Completed build archives are uploaded as GitHub Actions artifacts for 30 days. KIT source snapshots are handled separately by the private KIT backup workflow; transfer of generated CI artifacts into KIT is not yet activated.
+
+See [docs/PUBLIC_BUILD_RUNNER.md](docs/PUBLIC_BUILD_RUNNER.md).
+
 ## Requirements
 
 - Node.js 22 or newer.
@@ -32,6 +40,7 @@ For manual startup on any platform, run `npm start` and open `http://127.0.0.1:8
 ```bash
 npm test
 npm run check
+npm run build:public
 npm start
 npm run ultra -- capabilities
 npm run ultra -- doctor
@@ -59,7 +68,7 @@ See [PUBLIC_RELEASE_POLICY.md](PUBLIC_RELEASE_POLICY.md), [SECURITY.md](SECURITY
 
 ## Release status
 
-The local CLI source, tests, and synthetic examples have been copied into this public repository. GitHub Actions run #7 passed syntax validation and all 74 automated tests on commit `17c143a4f17de7baf61a60db9ec106094dcaf032`. That run included the local Studio tests. A later run also passed after the Windows launcher was added. A real media render on an Owner device and Windows launcher acceptance remain unverified; this is not a claim of a production release.
+The local CLI source, tests, and synthetic examples have been copied into this public repository. Historical CI runs #7 and #8 passed 74 automated tests on earlier commits; these are not evidence for the current build-engine commit. Real media rendering on an Owner device remains unverified.
 
 ## License
 
