@@ -47,6 +47,13 @@ jobs:
           npm run ultra -- validate-project examples/video-project.example.json
       - name: Unit tests
         run: npm test
+      - name: Exercise synthetic media probe and decode
+        run: |
+          ffmpeg -hide_banner -loglevel error -f lavfi -i testsrc2=size=320x240:rate=25 -t 2 -c:v mpeg4 -y "$RUNNER_TEMP/ultra-synthetic.mp4"
+          node bin/ultra.js probe "$RUNNER_TEMP/ultra-synthetic.mp4" > "$RUNNER_TEMP/ultra-probe.json"
+          node bin/ultra.js validate-media "$RUNNER_TEMP/ultra-synthetic.mp4" > "$RUNNER_TEMP/ultra-decode.json"
+          test -s "$RUNNER_TEMP/ultra-probe.json"
+          test -s "$RUNNER_TEMP/ultra-decode.json"
       - name: Build public package
         run: npm run build:public
       - name: Verify package digest
