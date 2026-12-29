@@ -1,22 +1,24 @@
 # Public Edition Boundary
 
-This repository is a standalone public distribution boundary.
+This repository is a standalone public distribution boundary. Only the local deterministic media-processing subset is included.
 
-## Allowed
-- Independently reviewed ULTRA application source and tests.
-- Public documentation and examples using synthetic data.
-- Reproducible local setup and compatible open-source dependencies.
-- Local-only deterministic media processing.
+## Included
+- Local Node.js CLI and offline media-processing modules.
+- Tests and examples using synthetic, non-sensitive data.
+- Public setup, usage, and security documentation.
+- Read-only GitHub Actions CI for tests and syntax checks.
 
-## Excluded
-- Secrets, tokens, credentials, private keys, OAuth client material, and environment files.
-- Private user/customer media, logs, workspace contents, model weights, datasets, and personal information.
+## Explicitly excluded
+- API keys, tokens, credentials, private keys, OAuth client material, and environment files.
+- Private user/customer media, logs, workspaces, model weights, datasets, and personal information.
 - Internal-only endpoints, private repository identifiers, operational notes, cross-repository credentials, and private orchestration logic.
-- Unreviewed provider integrations, cloud runners, billing configuration, and telemetry.
+- NZDIG/FACTORY routing, remote jobs, private R2 adapters, Cloudflare/storage integrations, shared workers, and internal automation.
+- Experimental generative model code and model weights.
+- Provider integrations, cloud runners, billing configuration, and telemetry.
 - Source or assets with unclear ownership or redistribution rights.
 
-## Release gates
-1. Review the complete source tree and every workflow before copying.
+## Review gates
+1. Review the complete source tree and workflows before copying.
 2. Scan for secrets, private endpoints, internal identifiers, and personal data.
 3. Review dependency and asset licenses.
 4. Use least-privilege workflow permissions and protect secrets from untrusted code.
@@ -24,4 +26,4 @@ This repository is a standalone public distribution boundary.
 6. Publish only reviewed files, keeping this repository separate from private source.
 
 ## Current state
-Only public-scope documentation is currently published. This is not yet a functional release. No tests or media renders are claimed.
+The selected local CLI modules, tests, and synthetic examples have been published. CI and real-media validation remain pending. No test pass or production-readiness claim is made until evidence is available.
