@@ -68,7 +68,7 @@ See [PUBLIC_RELEASE_POLICY.md](PUBLIC_RELEASE_POLICY.md), [SECURITY.md](SECURITY
 
 ## Release status
 
-The local CLI source, tests, and synthetic examples have been copied into this public repository. Historical CI runs #7 and #8 passed 74 automated tests on earlier commits; these are not evidence for the current build-engine commit. Real media rendering on an Owner device remains unverified.
+The local CLI source, tests, and synthetic examples are public. Build/runner workflow run [#20](https://github.com/znth8/ultra-local/actions/runs/52507206366) passed on commit `784ae4b09501d66969fbe5c96176c815ade1520b`: syntax/policy checks, CLI smoke checks, all 77 tests, public package build, SHA-256 verification and artifact upload. The artifact is retained in GitHub Actions for 30 days; automatic transfer of generated artifact bytes into KIT is not yet active. Real media rendering on an Owner device remains unverified.
 
 ## License
 
