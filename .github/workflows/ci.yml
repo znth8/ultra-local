@@ -1,5 +1,9 @@
 name: ULTRA Local CI
 
+concurrency:
+  group: ultra-local-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
@@ -32,5 +36,10 @@ jobs:
           ffprobe -version
       - name: Syntax check
         run: npm run check
+      - name: CLI smoke checks
+        run: |
+          npm run ultra -- capabilities
+          npm run ultra -- doctor
+          npm run ultra -- validate-project examples/video-project.example.json
       - name: Test
         run: npm test
