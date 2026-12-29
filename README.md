@@ -59,7 +59,7 @@ See [PUBLIC_RELEASE_POLICY.md](PUBLIC_RELEASE_POLICY.md), [SECURITY.md](SECURITY
 
 ## Release status
 
-The local CLI source, tests, and synthetic examples have been copied into this public repository. Automated CI has been configured, but its first run and real-media acceptance have not yet been verified. This is not a claim of a production release.
+The local CLI source, tests, and synthetic examples have been copied into this public repository. GitHub Actions run #7 passed syntax validation and all 74 automated tests on commit `17c143a4f17de7baf61a60db9ec106094dcaf032`. That run included the local Studio tests. A later run also passed after the Windows launcher was added. A real media render on an Owner device and Windows launcher acceptance remain unverified; this is not a claim of a production release.
 
 ## License
 
