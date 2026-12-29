@@ -5,3 +5,4 @@ export { probeMedia, validateMediaDecode, detectSceneChanges, analyzeVisualAnoma
 export { studyMediaProbe } from "./study.js";
 export { evaluateVideoQuality } from "./quality.js";
 export { getUltraCapabilities, OFFLINE_CORE_CAPABILITIES } from "./capabilities.js";
+export { createUltraServer } from "./server.js";
