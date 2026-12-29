@@ -26,4 +26,4 @@ This repository is a standalone public distribution boundary. Only the local det
 6. Publish only reviewed files, keeping this repository separate from private source.
 
 ## Current state
-The selected local CLI modules, tests, and synthetic examples have been published. CI and real-media validation remain pending. No test pass or production-readiness claim is made until evidence is available.
+The selected local CLI and localhost-only Studio modules, tests, and synthetic examples have been published. GitHub Actions run #7 passed syntax validation and all 74 tests; run #8 passed after the Windows launcher was added. Real-media acceptance on an Owner device remains pending.
