@@ -19,7 +19,7 @@ Semantic video understanding and generative video creation are not provided by t
 
 Every push to `main`, pull request, or manual workflow dispatch runs this repository's own public-only build pipeline on an ephemeral GitHub-hosted runner. It checks Node.js, FFmpeg/FFprobe, syntax, CLI smoke commands and tests, then creates a source package with a SHA-256 manifest.
 
-The build engine is scoped to `znth8/ultra-local` only. It does not accept remote jobs, dispatch work for other repositories, use self-hosted/shared workers, access private source, or require secrets. Completed build archives are uploaded as GitHub Actions artifacts for 30 days. KIT source snapshots are handled separately by the private KIT backup workflow; transfer of generated CI artifacts into KIT is not yet activated.
+The build engine is scoped to `znth8/ultra-local` only. It does not accept remote jobs, dispatch work for other repositories, use self-hosted/shared workers, access private source, or require secrets. Completed build archives are uploaded as GitHub Actions artifacts for 30 days. No transfer to a private archive or external storage service is configured.
 
 See [docs/PUBLIC_BUILD_RUNNER.md](docs/PUBLIC_BUILD_RUNNER.md).
 
@@ -68,7 +68,7 @@ See [PUBLIC_RELEASE_POLICY.md](PUBLIC_RELEASE_POLICY.md), [SECURITY.md](SECURITY
 
 ## Release status
 
-The local CLI source, tests, and synthetic examples are public. Build/runner workflow run [#20](https://github.com/znth8/ultra-local/actions/runs/52507206366) passed on commit `784ae4b09501d66969fbe5c96176c815ade1520b`: syntax/policy checks, CLI smoke checks, all 77 tests, public package build, SHA-256 verification and artifact upload. The artifact is retained in GitHub Actions for 30 days; automatic transfer of generated artifact bytes into KIT is not yet active. Real media rendering on an Owner device remains unverified.
+The local CLI source, tests, and synthetic examples are public. Build/runner workflow run [#20](https://github.com/znth8/ultra-local/actions/runs/52507206366) passed on commit `784ae4b09501d66969fbe5c96176c815ade1520b`: syntax/policy checks, CLI smoke checks, all 77 tests, public package build, SHA-256 verification and artifact upload. The artifact is retained in GitHub Actions for 30 days; automatic transfer to external or private storage is not configured. Real media rendering on an Owner device remains unverified.
 
 ## License
 
