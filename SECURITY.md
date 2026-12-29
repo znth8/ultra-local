@@ -2,7 +2,7 @@
 
 ## Scope
 
-ULTRA Local is a standalone local media CLI. It does not operate a public server, remote worker, private storage adapter, or external provider integration.
+ULTRA Local is a standalone local media CLI with an optional browser Studio served only on `127.0.0.1`. It does not operate a public network server, remote worker, private storage adapter, or external provider integration.
 
 ## Reporting
 
