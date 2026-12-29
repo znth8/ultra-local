@@ -16,8 +16,8 @@ test("public build allowlist accepts only intended public paths", () => {
 
 test("public content scanner rejects high-confidence credential material", () => {
   assert.equal(assertPublicContent("README.md", "# public docs"), true);
-  assert.throws(() => assertPublicContent("docs/key.md", "-----BEGIN PRIVATE KEY-----"), /PUBLIC_BUILD_SECRET_PATTERN/);
-  assert.throws(() => assertPublicContent("docs/token.md", "ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890"), /PUBLIC_BUILD_SECRET_PATTERN/);
+  assert.throws(() => assertPublicContent("docs/key.md", ["-----BEGIN", "PRIVATE KEY-----"].join(" ")), /PUBLIC_BUILD_SECRET_PATTERN/);
+  assert.throws(() => assertPublicContent("docs/token.md", ["ghp_", "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890"].join("")), /PUBLIC_BUILD_SECRET_PATTERN/);
 });
 
 test("public build rejects unapproved path even when text is harmless", () => {
