@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "znth8/ultra-local",
+  "identity": "specialist_research_repository",
+  "primary_domains": [
+    "multimedia_systems_research",
+    "video_processing_and_rendering",
+    "audio_signal_processing",
+    "image_processing",
+    "computer_vision_for_media",
+    "codec_and_media_pipeline_research",
+    "offline_first_local_computing",
+    "edge_multimedia_systems"
+  ],
+  "supporting_methods": [
+    "media_quality_assessment",
+    "timeline_and_project_integrity",
+    "local_inference_readiness_research",
+    "reproducible_media_workflows"
+  ],
+  "subject_coverage": [
+    "Video and image processing, editing, compositing, and rendering",
+    "Audio and digital signal-processing research",
+    "Codecs, containers, transcoding, and media pipeline engineering",
+    "Computer vision and media-specific machine-learning evaluation",
+    "Offline-first, local-first, and edge multimedia applications",
+    "Media quality, timeline validation, and reproducible rendering"
+  ],
+  "preferred_artifacts": [
+    "Local media tools and applications",
+    "Video, audio, and image processing pipelines",
+    "Reproducible rendering and inspection projects",
+    "Media-quality benchmark and analysis reports",
+    "Offline-first prototypes and packaged applications"
+  ],
+  "intake_behavior": {
+    "accept_all_requests_into_tracking": true,
+    "reject_for_domain_mismatch": false,
+    "out_of_scope_action": [
+      "route",
+      "split",
+      "refer_to_factory",
+      "queue_with_reason"
+    ],
+    "restricted_action": [
+      "safe_replan",
+      "owner_approval_required",
+      "hold_with_reason"
+    ],
+    "never_silently_drop": true
+  },
+  "ecosystem_archive": "KIT",
+  "status": "routing_profile_candidate_not_yet_connected_to_factory"
+}
