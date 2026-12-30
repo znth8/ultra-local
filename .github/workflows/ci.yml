@@ -54,8 +54,19 @@ jobs:
         run: |
           cd dist
           sha256sum -c SHA256SUMS
-      - name: Upload completed public build artifact
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+      - name: Upload pull request build for review
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ultra-local-pr-${{ github.sha }}
+          path: |
+            dist/ultra-local-public.tar.gz
+            dist/SHA256SUMS
+            dist/package/BUILD_MANIFEST.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload completed main-branch build artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: ultra-local-public-${{ github.sha }}
