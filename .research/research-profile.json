@@ -73,5 +73,18 @@
     "sha256_integrity_manifest_generation",
     "source_and_method_provenance",
     "reproducible_quality_evidence"
-  ]
+  ],
+  "routing_rules": {
+    "primary_owner_selection": "research_task_method_and_deliverable_not_academic_subject_name",
+    "subject_area_overlap": "intentional_when_each_repository_owns_a_different_research_method_or_deliverable",
+    "out_of_scope_action": [
+      "recommend_primary_specialist",
+      "split_cross_disciplinary_task",
+      "retain_handoff_status_until_accepted"
+    ],
+    "execution_boundary": "each_repository_executes_only_its_own_repository_scoped_work; no_shared_compute_or_cross_repository_source_execution",
+    "artifact_production": "shared_capability_not_a_primary_research_specialty",
+    "factory_integration_status": "not_connected_or_runtime_verified",
+    "kit_integration_status": "not_connected_or_runtime_verified"
+  }
 }
