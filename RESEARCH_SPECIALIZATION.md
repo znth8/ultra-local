@@ -7,7 +7,7 @@
 - `image_processing`
 - `computer_vision_for_media`
 - `codec_and_media_pipeline_research`
-- `offline_first_local_computing`
+- `offline_first_multimedia_computing`
 - `edge_multimedia_systems`
 
 ## Methods and subject coverage
@@ -37,3 +37,13 @@ Tasks outside ULTRA Local's methods should be routed or split, never silently di
 
 ## Quality bar
 Document input formats, processing parameters, environment, reproducible steps, test media provenance, quality measures, performance, limitations, and output checksums. Use synthetic or explicitly authorized media. Clearly distinguish deterministic media processing from semantic understanding or generative capabilities.
+
+
+## Specialist boundary — Runner
+
+ULTRA Local owns multimedia-specific research and processing: audio, image, video, codecs, rendering, media quality, and offline media workflows. Runner owns general software systems, runtimes, developer tooling, build engineering, automation, reproducible execution, and general software testing. ULTRA Local keeps its own repository-local build and media workflows; it is not a general offline-computing or shared build service. Runner does not become the compute worker for ULTRA Local or any other repository.
+
+
+## Shared artifact-production rule
+
+Artifact production, packaging, manifest generation, and integrity verification are cross-cutting delivery capabilities—not exclusive research specialties. This repository may produce complete artifacts for work it owns, and other specialist repositories may package their own results. Artifact format alone never changes primary research-domain ownership. External delivery or archival is a separate destination-owned process and is not considered operational until independently verified.

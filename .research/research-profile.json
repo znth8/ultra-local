@@ -9,7 +9,7 @@
     "image_processing",
     "computer_vision_for_media",
     "codec_and_media_pipeline_research",
-    "offline_first_local_computing",
+    "offline_first_multimedia_computing",
     "edge_multimedia_systems"
   ],
   "supporting_methods": [
@@ -50,5 +50,41 @@
     "never_silently_drop": true
   },
   "ecosystem_archive": "KIT",
-  "status": "routing_profile_candidate_not_yet_connected_to_factory"
+  "status": "routing_profile_candidate_not_yet_connected_to_factory",
+  "ownership_contract": {
+    "owns": [
+      "audio signal processing and media-specific quality analysis",
+      "image processing and computer vision for media",
+      "video processing, editing, compositing and local rendering",
+      "codecs, containers, transcoding and multimedia pipelines",
+      "offline-first and edge computing when the research is specifically multimedia-related"
+    ],
+    "does_not_own": [
+      "general software runtime, build engineering and repository-wide CI systems",
+      "general scientific literature review and evidence synthesis",
+      "general scientific experiments or non-multimedia statistical modelling",
+      "semantic knowledge graphs, ontologies and citation-network modelling",
+      "general storage architecture, archival preservation and backup/recovery research"
+    ],
+    "collaboration_rule": "Ultra Local leads only when the research question concerns multimedia, media signals, codecs, media quality or local media processing. General offline computing is Runner's domain; preservation of media data is Vault's domain."
+  },
+  "shared_capabilities": [
+    "artifact_creation_and_packaging",
+    "sha256_integrity_manifest_generation",
+    "source_and_method_provenance",
+    "reproducible_quality_evidence"
+  ],
+  "routing_rules": {
+    "primary_owner_selection": "research_task_method_and_deliverable_not_academic_subject_name",
+    "subject_area_overlap": "intentional_when_each_repository_owns_a_different_research_method_or_deliverable",
+    "out_of_scope_action": [
+      "recommend_primary_specialist",
+      "split_cross_disciplinary_task",
+      "retain_handoff_status_until_accepted"
+    ],
+    "execution_boundary": "each_repository_executes_only_its_own_repository_scoped_work; no_shared_compute_or_cross_repository_source_execution",
+    "artifact_production": "shared_capability_not_a_primary_research_specialty",
+    "factory_integration_status": "not_connected_or_runtime_verified",
+    "kit_integration_status": "not_connected_or_runtime_verified"
+  }
 }
