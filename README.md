@@ -73,3 +73,7 @@ The local CLI source, tests, and synthetic examples are public. Build/runner wor
 ## License
 
 No open-source license has been applied. Public visibility does not grant permission to reuse, modify, or redistribute this repository's contents.
+
+## Repository-local engine contract
+
+See [ZENITH_ENGINE.md](ZENITH_ENGINE.md) for the local execution boundary. The existing Node.js/FFmpeg CLI and repository-local build engine remain authoritative; no duplicate runner was added.
