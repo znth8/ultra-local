@@ -1,5 +1,7 @@
 # ULTRA Local
 
+Part of the public research ecosystem. Focus: offline-first media and video systems, audio and image processing, and local rendering. Read [Research Specialization](RESEARCH_SPECIALIZATION.md) for details.
+
 **Standalone, offline-first video inspection, editing and local rendering.**
 
 ULTRA Local is a public, repository-isolated edition. Its current runtime is a local Node.js CLI using FFmpeg/FFprobe. It does not connect to private repositories, remote job queues, private storage, external AI routes, or shared compute.
