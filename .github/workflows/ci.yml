@@ -55,6 +55,8 @@ jobs:
           node bin/ultra.js validate-media "$RUNNER_TEMP/ultra-synthetic.mp4" > "$RUNNER_TEMP/ultra-decode.json"
           test -s "$RUNNER_TEMP/ultra-probe.json"
           test -s "$RUNNER_TEMP/ultra-decode.json"
+      - name: Render and verify a real synthetic MP4 end to end
+        run: npm run test:e2e
       - name: Build public package
         run: npm run build:public
       - name: Verify package digest
