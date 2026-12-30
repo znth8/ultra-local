@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const profile = JSON.parse(readFileSync(new URL(../.research/research-profile.json, import.meta.url), "utf8"));
+const profile = JSON.parse(readFileSync(new URL("../.research/research-profile.json", import.meta.url), "utf8"));
 
 test("primary domains and supporting methods are unique", () => {
   assert.ok(profile.primary_domains.length > 0);
