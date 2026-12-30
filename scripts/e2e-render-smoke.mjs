@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync, statSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync, statSync, mkdirSync, copyFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
@@ -67,12 +67,37 @@ try {
   assert.equal(video.height, 240);
   assert.ok(Number(probe.format?.duration) >= 1.8, "duration must be at least 1.8 seconds");
 
-  process.stdout.write(JSON.stringify({
-    status: "PASS", state: render.state, bytes: statSync(output).size,
-    sha256: render.artifact.sha256, codec: video.codec_name,
-    width: video.width, height: video.height,
-    duration_seconds: Number(probe.format.duration)
-  }, null, 2) + "\n");
+  const evidence = {
+    schema_version: "ultra.render-evidence.v1",
+    artifact: "rendered.mp4",
+    state: render.state,
+    sha256: render.artifact.sha256,
+    bytes: statSync(output).size,
+    media: {
+      container: probe.format?.format_name ?? "unknown",
+      codec: video.codec_name,
+      width: video.width,
+      height: video.height,
+      duration_seconds: Number(probe.format.duration),
+      frame_rate: video.avg_frame_rate
+    },
+    provenance: {
+      project_id: project.project_id,
+      created_by: "ultra-local-ci-e2e",
+      source_kind: "synthetic",
+      repository: process.env.GITHUB_REPOSITORY ?? "local",
+      commit: process.env.GITHUB_SHA ?? "local"
+    }
+  };
+
+  if (process.env.ULTRA_E2E_ARTIFACT_DIR) {
+    const evidenceDir = path.resolve(process.env.ULTRA_E2E_ARTIFACT_DIR);
+    mkdirSync(evidenceDir, { recursive: true });
+    copyFileSync(output, path.join(evidenceDir, "rendered.mp4"));
+    writeFileSync(path.join(evidenceDir, "render-evidence.json"), JSON.stringify(evidence, null, 2) + "\n");
+  }
+
+  process.stdout.write(JSON.stringify({ status: "PASS", ...evidence }, null, 2) + "\n");
 } finally {
   rmSync(temp, { recursive: true, force: true });
 }

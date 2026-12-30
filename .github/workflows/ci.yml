@@ -57,6 +57,16 @@ jobs:
           test -s "$RUNNER_TEMP/ultra-decode.json"
       - name: Render and verify a real synthetic MP4 end to end
         run: npm run test:e2e
+        env:
+          ULTRA_E2E_ARTIFACT_DIR: ${{ runner.temp }}/ultra-e2e-artifacts
+      - name: Upload verified render evidence
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ultra-render-evidence-${{ github.run_id }}
+          path: ${{ runner.temp }}/ultra-e2e-artifacts/
+          if-no-files-found: error
+          retention-days: 7
       - name: Build public package
         run: npm run build:public
       - name: Verify package digest
