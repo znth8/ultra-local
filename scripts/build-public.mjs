@@ -8,7 +8,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
 const PACKAGE = join(DIST, "package");
 const ALLOWED_ROOTS = new Set([".github", "bin", "docs", "examples", "public", "scripts", "src", "test"]);
-const ALLOWED_FILES = new Set(["README.md", "SECURITY.md", "PUBLIC_RELEASE_POLICY.md", "ZENITH_ENGINE.md", "package.json", "start-ultra.cmd", ".gitignore"]);
+const ALLOWED_FILES = new Set(["README.md", "SECURITY.md", "PUBLIC_RELEASE_POLICY.md", "ZENITH_ENGINE.md", "RESEARCH_CHARTER.md", "RESEARCH_SPECIALIZATION.md", ".research/research-profile.json", "package.json", "start-ultra.cmd", ".gitignore"]);
 const DENIED_PATH = /(^|\/)(\.env(?:\..*)?|\.git|node_modules|\.workspace|secrets?|credentials?|vault|private|internal|customer-data|user-data)([-_.\/]|$)|\.(?:pem|key|p12|pfx|sqlite|db|mp4|mov|webm)$/i;
 const SECRET_PATTERNS = [
   /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,
