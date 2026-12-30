@@ -7,7 +7,7 @@
 - `image_processing`
 - `computer_vision_for_media`
 - `codec_and_media_pipeline_research`
-- `offline_first_local_computing`
+- `offline_first_multimedia_computing`
 - `edge_multimedia_systems`
 
 ## Methods and subject coverage
