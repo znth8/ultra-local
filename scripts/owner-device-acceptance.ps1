@@ -28,7 +28,7 @@ function Invoke-LoggedStep {
     Write-Host ""
     Write-Host "== $Name =="
 
-    & $Executable @Arguments 2>&1 | Tee-Object -FilePath $logPath
+    & $Executable @Arguments 2>&1 | Tee-Object -FilePath $logPath | Out-Host
     $exitCode = $LASTEXITCODE
 
     if ($exitCode -ne 0) {
