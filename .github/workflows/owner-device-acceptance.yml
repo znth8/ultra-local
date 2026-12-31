@@ -24,7 +24,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ultra-owner-device-acceptance-${{ github.ref }}
+  group: ultra-owner-device-acceptance-${{ github.run_id }}
   cancel-in-progress: true
 
 jobs:
