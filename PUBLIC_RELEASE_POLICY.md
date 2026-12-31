@@ -13,7 +13,7 @@ This repository is a standalone public distribution boundary. Only the local det
 - API keys, tokens, credentials, private keys, OAuth client material, and environment files.
 - Private user/customer media, logs, workspaces, model weights, datasets, and personal information.
 - Internal-only endpoints, private repository identifiers, operational notes, cross-repository credentials, and private orchestration logic.
-- NZDIG/FACTORY routing, remote jobs, private R2 adapters, Cloudflare/storage integrations, shared workers, and internal automation.
+- Internal routing, remote jobs, private storage adapters, cross-repository integrations, shared workers, and internal automation.
 - Experimental generative model code and model weights.
 - Provider integrations, cloud runners, billing configuration, and telemetry.
 - Source or assets with unclear ownership or redistribution rights.
@@ -27,7 +27,7 @@ This repository is a standalone public distribution boundary. Only the local det
 6. The workflow never accesses or checks out a private repository.
 
 ## Backup boundary
-KIT privately snapshots this public repository's source using a separate read-only source retrieval flow. No secret values are copied into KIT or any repository. Generated Actions artifacts are not yet automatically transferred into KIT; this requires a separately verified least-privilege artifact-read integration.
+No external or private archive destination is configured by this public edition. No archive credentials, private repository identifiers, scheduled mirroring, or artifact-transfer workflow are included. Generated Actions artifacts remain attached to their originating runs until GitHub's retention period expires; any future external transfer requires a separate, reviewed, least-privilege integration and independent receipt verification.
 
 ## Review gates
 1. Review the complete source tree and workflows before copying.
@@ -38,4 +38,4 @@ KIT privately snapshots this public repository's source using a separate read-on
 6. Publish only reviewed files, keeping this repository separate from private source.
 
 ## Current state
-The selected local CLI and localhost-only Studio modules, tests, and synthetic examples are public. Build/runner workflow run #20 passed on commit `784ae4b09501d66969fbe5c96176c815ade1520b`: syntax/policy checks, CLI smoke checks, 77 tests, package build, SHA-256 verification and artifact upload. Generated artifacts are retained by GitHub Actions for 30 days; transfer of artifact bytes into private KIT remains pending. Real-media acceptance on an Owner device remains pending.
+The selected local CLI and localhost-only Studio modules, tests, and synthetic examples are public. Build/runner workflow run #20 passed on commit `784ae4b09501d66969fbe5c96176c815ade1520b`: syntax/policy checks, CLI smoke checks, 77 tests, package build, SHA-256 verification and artifact upload. Generated artifacts are retained by GitHub Actions for 30 days; external artifact transfer remains not implemented or verified. Real-media acceptance on an Owner device remains pending.

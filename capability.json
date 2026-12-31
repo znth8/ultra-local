@@ -1,0 +1,213 @@
+{
+  "schema_version": "1.0",
+  "repository": "znth8/ultra-local",
+  "visibility": "public",
+  "mandate": "Offline-first local media inspection, video project validation, editing, deterministic rendering, output quality checks, and public source packaging.",
+  "service_modes": [
+    "native",
+    "universal"
+  ],
+  "universal_scope": "The same published local capabilities may serve compatible, explicitly authorized work within the declared input and resource limits. This manifest does not provide remote task intake.",
+  "execution_scope": "repository_local",
+  "external_intake_enabled": false,
+  "capabilities": [
+    {
+      "id": "media.metadata.inspect",
+      "description": "Inspect local media streams and metadata with FFprobe.",
+      "status": "implemented",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "user_supplied_local_file"
+      ],
+      "outputs": [
+        "metadata_json"
+      ],
+      "execution": [
+        "local_cli"
+      ],
+      "evidence": [
+        "bin/ultra.js",
+        "src/index.js"
+      ]
+    },
+    {
+      "id": "media.scene.detect",
+      "description": "Study a local video and detect scene changes using local media tools.",
+      "status": "implemented",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "user_supplied_local_file"
+      ],
+      "outputs": [
+        "study_report"
+      ],
+      "execution": [
+        "local_cli"
+      ],
+      "evidence": [
+        "bin/ultra.js",
+        "src/index.js"
+      ]
+    },
+    {
+      "id": "media.project.validate",
+      "description": "Validate a non-destructive video project and its timeline contract.",
+      "status": "implemented",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "project_json"
+      ],
+      "outputs": [
+        "validation_report"
+      ],
+      "execution": [
+        "local_cli"
+      ],
+      "evidence": [
+        "bin/ultra.js",
+        "src/video-project.js"
+      ]
+    },
+    {
+      "id": "media.timeline.qc",
+      "description": "Check timeline consistency and supported edit constraints.",
+      "status": "implemented",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "project_json"
+      ],
+      "outputs": [
+        "quality_report"
+      ],
+      "execution": [
+        "local_cli"
+      ],
+      "evidence": [
+        "bin/ultra.js",
+        "src/index.js"
+      ]
+    },
+    {
+      "id": "media.video.render.local",
+      "description": "Render a validated local video project through FFmpeg and FFprobe.",
+      "status": "implemented_owner_device_acceptance_pending",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "project_json",
+        "user_supplied_local_files"
+      ],
+      "outputs": [
+        "local_video_file",
+        "render_metadata"
+      ],
+      "execution": [
+        "local_cli"
+      ],
+      "evidence": [
+        "bin/ultra.js",
+        "src/media-runtime.js",
+        "README.md"
+      ]
+    },
+    {
+      "id": "media.video.output.inspect",
+      "description": "Inspect rendered media output and verify technical properties.",
+      "status": "implemented",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "local_video_file"
+      ],
+      "outputs": [
+        "quality_report"
+      ],
+      "execution": [
+        "local_cli"
+      ],
+      "evidence": [
+        "bin/ultra.js",
+        "src/index.js"
+      ]
+    },
+    {
+      "id": "media.artifact.sha256.verify",
+      "description": "Calculate and verify output SHA-256 evidence.",
+      "status": "implemented",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "local_file"
+      ],
+      "outputs": [
+        "sha256_digest"
+      ],
+      "execution": [
+        "local_cli",
+        "github_actions"
+      ],
+      "evidence": [
+        "bin/ultra.js",
+        "src/index.js"
+      ]
+    },
+    {
+      "id": "build.public.package",
+      "description": "Build an allowlisted public source package with a deterministic manifest and checksums.",
+      "status": "ci_verified",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "public_source_tree"
+      ],
+      "outputs": [
+        "source_archive",
+        "sha256_manifest"
+      ],
+      "execution": [
+        "github_actions",
+        "local_cli"
+      ],
+      "evidence": [
+        "scripts/build-public.mjs",
+        "docs/PUBLIC_BUILD_RUNNER.md",
+        "README.md"
+      ]
+    }
+  ],
+  "security": {
+    "private_source_access": false,
+    "credentials_required": false,
+    "remote_dispatch": false,
+    "cross_repository_access": false,
+    "shared_compute": false,
+    "paid_compute": false,
+    "external_ai": false,
+    "network_required_for_local_media_core": false
+  },
+  "limitations": [
+    "Semantic video understanding and generative text-to-video are not provided by the deterministic media core.",
+    "Real media rendering on an Owner device remains unverified.",
+    "No remote job intake, cross-repository dispatch, or external archive transfer is enabled."
+  ]
+}
