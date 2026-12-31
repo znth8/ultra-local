@@ -95,3 +95,34 @@ jobs:
             dist/package/BUILD_MANIFEST.json
           if-no-files-found: error
           retention-days: 30
+
+      - name: Generate public validation evidence
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p dist/kit-evidence
+          python - <<'PY'
+          import json
+          import os
+          keys = ("GITHUB_REPOSITORY", "GITHUB_REF", "GITHUB_SHA", "GITHUB_WORKFLOW",
+                  "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_RUN_NUMBER", "GITHUB_EVENT_NAME")
+          evidence = {key.lower(): os.environ[key] for key in keys}
+          evidence.update({
+              "evidence_version": "1.0",
+              "artifact_type": "execution_evidence",
+              "validation_status": "passed",
+              "validation_scope": "repository_local_only",
+              "external_dispatch": False,
+              "private_data_included": False
+          })
+          with open("dist/kit-evidence/validation-evidence.json", "w", encoding="utf-8") as stream:
+              json.dump(evidence, stream, sort_keys=True, indent=2)
+              stream.write("\n")
+          PY
+      - name: Upload sanitized validation evidence for KIT archive-only intake
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ultra-validation-evidence-${{ github.run_id }}
+          path: dist/kit-evidence/validation-evidence.json
+          if-no-files-found: error
+          retention-days: 7
