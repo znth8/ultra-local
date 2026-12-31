@@ -84,3 +84,14 @@ See [ZENITH_ENGINE.md](ZENITH_ENGINE.md) for the local execution boundary. The e
 ## Public capability manifest
 
 See [capability.json](capability.json) for the declared local capabilities, evidence status, input/output classes, and current execution boundary. The manifest is descriptive only: external task intake, cross-repository dispatch, and external archive transfer are not enabled.
+
+
+## Owner-device acceptance (Windows)
+
+For a reproducible local check of Node.js, FFmpeg/FFprobe, unit tests, syntax/policy checks, and synthetic render output, run:
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\owner-device-acceptance.ps1
+```
+
+The command writes MP4 test outputs, SHA-256 evidence, logs, and an acceptance summary under `%USERPROFILE%\ultra-owner-acceptance\`. It never uploads the evidence; see [Local Development](docs/LOCAL_DEVELOPMENT.md).

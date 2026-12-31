@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import os from "node:os";
+import path from "node:path";
 import { validateVideoProject } from "../src/video-project.js";
 import { buildFfmpegRenderPlan } from "../src/editing.js";
 
@@ -23,7 +25,9 @@ const project = {
   output: { width: 1080, height: 1920, fps: 30, aspect_ratio: "9:16", container: "mp4" },
   provenance: { created_by: "test", source_project_ref: "fixture" }
 };
-const paths = { "clip-a": "/tmp/a.mp4", "clip-b": "/tmp/b.mp4", music: "/tmp/music.wav" };
+const tempPath = (name) => path.join(os.tmpdir(), name);
+const paths = { "clip-a": tempPath("ultra-clip-a.mp4"), "clip-b": tempPath("ultra-clip-b.mp4"), music: tempPath("ultra-music.wav") };
+const finalOutput = tempPath("ultra-final.mp4");
 
 test("validates a non-destructive multi-clip project and duration", () => {
   const result = validateVideoProject(project);
@@ -42,7 +46,7 @@ test("rejects timeline gaps and unknown source assets", () => {
 });
 
 test("compiles safe argv with trims, aspect fitting, concat and audio mix", () => {
-  const plan = buildFfmpegRenderPlan(project, paths, "/tmp/final.mp4");
+  const plan = buildFfmpegRenderPlan(project, paths, finalOutput);
   assert.equal(plan.schema_version, "ultra.ffmpeg-render-plan.v1");
   assert.equal(plan.editing.video_segments, 2);
   assert.equal(plan.editing.audio_segments, 1);
@@ -51,17 +55,17 @@ test("compiles safe argv with trims, aspect fitting, concat and audio mix", () =
   assert.ok(filterGraph.includes("concat=n=2:v=1:a=0[outv]"));
   assert.ok(filterGraph.includes("volume=0.700"));
   assert.equal(plan.args.includes("-y"), false);
-  assert.equal(plan.args[plan.args.length - 1], "/tmp/final.mp4");
+  assert.equal(plan.args[plan.args.length - 1], finalOutput);
   assert.equal(plan.expected.duration_seconds, 10);
 });
 
 test("rejects relative or URL asset paths and source overwrite", () => {
-  assert.throws(() => buildFfmpegRenderPlan(project, { ...paths, music: "https://example.com/music.wav" }, "/tmp/out.mp4"));
-  assert.throws(() => buildFfmpegRenderPlan(project, paths, "/tmp/a.mp4"), /must not overwrite/);
+  assert.throws(() => buildFfmpegRenderPlan(project, { ...paths, music: "https://example.com/music.wav" }, tempPath("ultra-out.mp4")));
+  assert.throws(() => buildFfmpegRenderPlan(project, paths, paths["clip-a"]), /must not overwrite/);
 });
 
 test("requires an explicit overwrite option before replacing output", () => {
-  const plan = buildFfmpegRenderPlan(project, paths, "/tmp/final.mp4", { overwrite: true });
+  const plan = buildFfmpegRenderPlan(project, paths, finalOutput, { overwrite: true });
   assert.ok(plan.args.includes("-y"));
 });
 
@@ -83,7 +87,7 @@ test("rejects dimensions that are incompatible with the initial yuv420p profile"
 });
 
 test("rejects encoder option injection through an invalid CRF value", () => {
-  assert.throws(() => buildFfmpegRenderPlan(project, paths, "/tmp/final.mp4", { crf: "18 -y" }), /crf must be an integer/);
+  assert.throws(() => buildFfmpegRenderPlan(project, paths, finalOutput, { crf: "18 -y" }), /crf must be an integer/);
 });
 
 
@@ -118,10 +122,11 @@ test("compiles still images into video with optional slow zoom motion", () => {
     output: { width: 1280, height: 720, fps: 30, aspect_ratio: "16:9", container: "mp4" },
     provenance: { created_by: "ultra-offline" }
   };
-  const plan = buildFfmpegRenderPlan(imageProject, { still: "/tmp/still.jpg" }, "/tmp/slideshow.mp4");
+  const stillPath = tempPath("ultra-still.jpg");
+  const plan = buildFfmpegRenderPlan(imageProject, { still: stillPath }, tempPath("ultra-slideshow.mp4"));
   assert.ok(plan.args.includes("-loop"));
   assert.ok(plan.args.includes("1"));
-  assert.ok(plan.args.includes("/tmp/still.jpg"));
+  assert.ok(plan.args.includes(stillPath));
   assert.equal(plan.args[plan.args.indexOf("-framerate") + 1], "1");
   const graph = plan.args[plan.args.indexOf("-filter_complex") + 1];
   assert.ok(graph.includes("zoompan"));

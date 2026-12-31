@@ -1,0 +1,64 @@
+name: ULTRA Owner Device Acceptance Harness
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/owner-device-acceptance.ps1"
+      - "scripts/e2e-render-smoke.mjs"
+      - "src/**"
+      - "test/**"
+      - "package.json"
+      - ".github/workflows/owner-device-acceptance.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/owner-device-acceptance.ps1"
+      - "scripts/e2e-render-smoke.mjs"
+      - "src/**"
+      - "test/**"
+      - "package.json"
+      - ".github/workflows/owner-device-acceptance.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ultra-owner-device-acceptance-${{ github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  windows-acceptance:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout public source only
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Ensure FFmpeg and FFprobe are available
+        shell: pwsh
+        run: |
+          if (-not (Get-Command ffmpeg.exe -ErrorAction SilentlyContinue)) {
+            choco install ffmpeg --no-progress
+          }
+          if (-not (Get-Command ffprobe.exe -ErrorAction SilentlyContinue)) {
+            throw "FFprobe is unavailable after FFmpeg setup."
+          }
+      - name: Run owner-device acceptance harness
+        shell: pwsh
+        run: |
+          ./scripts/owner-device-acceptance.ps1 -EvidenceDirectory "$env:RUNNER_TEMP/ultra-owner-acceptance"
+      - name: Upload synthetic acceptance evidence
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ultra-owner-device-acceptance-${{ github.run_id }}
+          path: ${{ runner.temp }}/ultra-owner-acceptance/
+          if-no-files-found: error
+          retention-days: 7

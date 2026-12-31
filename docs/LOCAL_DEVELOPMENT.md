@@ -20,3 +20,18 @@ npm run ultra -- doctor
 This public edition intentionally excludes remote routing, private object storage, external provider clients, private ecosystem integrations, telemetry, and model weights. Do not add those components without a public-scope review and explicit opt-in design.
 
 Use synthetic media and project fixtures in tests. Do not commit source footage, rendered media, personal data, credentials, or local workspace files.
+
+
+## Owner-device acceptance (Windows)
+
+Run this from a clean checkout of the repository after installing Node.js 22+ and FFmpeg/FFprobe:
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\owner-device-acceptance.ps1
+```
+
+The harness runs the unit suite, JavaScript syntax/policy checks, a synthetic MP4 and image-sequence render end-to-end test, and `ultra doctor`. It writes command logs, two synthetic MP4 outputs, render evidence, SHA-256 digests, and `acceptance-summary.json` under:
+
+`%USERPROFILE%\ultra-owner-acceptance\<timestamp>\`
+
+It does not modify source media, delete an existing `dist` folder, build a public distribution package, use external AI, or upload evidence anywhere. A PASS is evidence for the machine on which the command ran; GitHub's Windows CI run is not a substitute for the Owner's own device acceptance.
