@@ -79,3 +79,8 @@ No open-source license has been applied. Public visibility does not grant permis
 ## Repository-local engine contract
 
 See [ZENITH_ENGINE.md](ZENITH_ENGINE.md) for the local execution boundary. The existing Node.js/FFmpeg CLI and repository-local build engine remain authoritative; no duplicate runner was added.
+
+
+## Public capability manifest
+
+See [capability.json](capability.json) for the declared local capabilities, evidence status, input/output classes, and current execution boundary. The manifest is descriptive only: external task intake, cross-repository dispatch, and external archive transfer are not enabled.
