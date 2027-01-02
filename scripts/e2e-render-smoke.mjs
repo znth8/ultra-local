@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync, statSync, mkdirSync, copyFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync, readFileSync, statSync, mkdirSync, copyFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
@@ -73,6 +74,9 @@ try {
   assert.equal(render.accepted, true);
   assert.match(render.artifact.sha256, /^[a-f0-9]{64}$/);
   assert.ok(statSync(output).size > 0, "rendered MP4 must not be empty");
+  assert.equal(statSync(output).size, render.artifact.size_bytes, "rendered MP4 size must match the render receipt");
+  const videoSha256Readback = createHash("sha256").update(readFileSync(output)).digest("hex");
+  assert.equal(videoSha256Readback, render.artifact.sha256, "rendered MP4 SHA-256 must match the independent post-publish read-back");
   const videoResult = probeVideo(output, "Rendered MP4", 1.8);
 
   // Exercise the image-sequence path, including deterministic Ken Burns-style zoom.
@@ -115,6 +119,9 @@ try {
   assert.equal(photoRender.accepted, true);
   assert.match(photoRender.artifact.sha256, /^[a-f0-9]{64}$/);
   assert.ok(statSync(photoOutput).size > 0, "photo-sequence MP4 must not be empty");
+  assert.equal(statSync(photoOutput).size, photoRender.artifact.size_bytes, "photo-sequence MP4 size must match the render receipt");
+  const photoSha256Readback = createHash("sha256").update(readFileSync(photoOutput)).digest("hex");
+  assert.equal(photoSha256Readback, photoRender.artifact.sha256, "photo-sequence MP4 SHA-256 must match the independent post-publish read-back");
   const photoResult = probeVideo(photoOutput, "Photo-sequence MP4", 2.8);
 
   const evidence = {
@@ -122,7 +129,7 @@ try {
     outputs: [
       {
         artifact: "rendered.mp4", state: render.state, sha256: render.artifact.sha256,
-        bytes: statSync(output).size, media: {
+        sha256_readback: videoSha256Readback, bytes: statSync(output).size, media: {
           container: videoResult.probe.format?.format_name ?? "unknown",
           codec: videoResult.video.codec_name, width: videoResult.video.width,
           height: videoResult.video.height, duration_seconds: Number(videoResult.probe.format.duration),
@@ -131,7 +138,7 @@ try {
       },
       {
         artifact: "photo-sequence.mp4", state: photoRender.state, sha256: photoRender.artifact.sha256,
-        bytes: statSync(photoOutput).size, media: {
+        sha256_readback: photoSha256Readback, bytes: statSync(photoOutput).size, media: {
           container: photoResult.probe.format?.format_name ?? "unknown",
           codec: photoResult.video.codec_name, width: photoResult.video.width,
           height: photoResult.video.height, duration_seconds: Number(photoResult.probe.format.duration),
